@@ -1,6 +1,6 @@
 # Student Management REST API
 
-**Golam Rabby · IT24025**  
+**Md. Abu Bakor · IT24014**  
 Software Engineering and Project Management
 
 Java 21 · Spring Boot 3.5.7 · Spring Web · Maven · Jakarta Validation
