@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "Student Management REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 | Add student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 101,\n  \"name\": \"Rahim Ahmed\",\n  \"email\": \"rahim@gmail.com\",\n  \"department\": \"CSE\",\n  \"semester\": \"5th\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Check student\", () => pm.expect(pm.response.json()).to.deep.equal({\"id\": 101, \"name\": \"Rahim Ahmed\", \"email\": \"rahim@gmail.com\", \"department\": \"CSE\", \"semester\": \"5th\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 | List all students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Check student\", () => pm.expect(pm.response.json()).to.deep.include({\"id\": 101, \"name\": \"Rahim Ahmed\", \"email\": \"rahim@gmail.com\", \"department\": \"CSE\", \"semester\": \"5th\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 | Find student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/101",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Check student\", () => pm.expect(pm.response.json()).to.deep.equal({\"id\": 101, \"name\": \"Rahim Ahmed\", \"email\": \"rahim@gmail.com\", \"department\": \"CSE\", \"semester\": \"5th\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 | Update semester",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/students/101",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 101,\n  \"name\": \"Rahim Ahmed\",\n  \"email\": \"rahim@gmail.com\",\n  \"department\": \"CSE\",\n  \"semester\": \"6th\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Check student\", () => pm.expect(pm.response.json()).to.deep.equal({\"id\": 101, \"name\": \"Rahim Ahmed\", \"email\": \"rahim@gmail.com\", \"department\": \"CSE\", \"semester\": \"6th\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 | Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/101",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
